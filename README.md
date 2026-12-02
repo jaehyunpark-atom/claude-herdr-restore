@@ -29,6 +29,7 @@ cloned the folder. Restart running Claude sessions (or `/resume`) so they get re
 | `snapshot.ps1` | Records every Claude session already running in herdr (no restart needed). |
 | `stop.ps1` | Runs `snapshot.ps1`, then stops herdr. Aborts if the snapshot fails. |
 | `restore.ps1` | Resumes Claude in every terminal that is live but no longer running it. |
+| `clean.ps1` | Deletes past sessions, keeping those in `state.json` and any running now. Dry run unless `-Yes`. |
 
 ```powershell
 .\stop.ps1                 # save everything, stop herdr
@@ -39,6 +40,22 @@ cloned the folder. Restart running Claude sessions (or `/resume`) so they get re
 ```
 
 Terminals that are missing, not live, or still running Claude are skipped.
+
+```powershell
+.\clean.ps1                # dry run: list past sessions that would be deleted
+.\clean.ps1 -Yes           # delete them (not recoverable)
+```
+
+Run `snapshot.ps1` first, so the sessions you still want to restore are in `state.json` and survive the cleanup.
+
+## Slash commands
+
+`install.ps1` also copies these into `~\.claude\commands` (re-run it after `git pull` if they changed):
+
+| Command | Alias | What it does |
+|---|---|---|
+| `/johnp-restore` | `/복구` | Shows a dry run, then resumes Claude in every terminal that lost it. |
+| `/johnp-clean` | `/정리` | Lists past sessions, asks which to keep, deletes only after you confirm. |
 
 ## Notes
 

@@ -1,6 +1,10 @@
 # Registers the SessionStart hook in ~/.claude/settings.json (safe to re-run).
 # Copy this whole folder to another PC, then run: powershell -File install.ps1
 $ErrorActionPreference = 'Stop'
+
+# Slash commands (/johnp-restore, /johnp-clean, /복구, /정리).
+& (Join-Path $PSScriptRoot 'claude\install_commands.ps1')
+
 $settingsPath = Join-Path $env:USERPROFILE '.claude\settings.json'
 $recordPath = (Join-Path $PSScriptRoot 'record.ps1') -replace '\\', '/'
 $command = "powershell -NoProfile -ExecutionPolicy Bypass -File `"$recordPath`""
